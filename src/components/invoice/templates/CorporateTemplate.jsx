@@ -3,7 +3,7 @@ import { formatCurrency } from "../../../utils/calculations";
 const CorporateTemplate = ({ data }) => {
   return (
     <div
-      className="bg-white p-8 sm:p-12 min-h-[1122px] w-full max-w-[794px] mx-auto text-slate-800 shadow-sm font-sans border border-slate-200"
+      className="bg-white p-8 sm:p-12 min-h-[1122px] w-[794px] mx-auto text-slate-800 shadow-sm font-sans border border-slate-200"
       id="invoice-preview"
     >
       {/* Header */}

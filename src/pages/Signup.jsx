@@ -60,9 +60,7 @@ const Signup = () => {
       >
         <div className="text-center mb-8">
           <Link to="/" className="inline-flex items-center gap-2 mb-6">
-            <div className="bg-primary-500 p-2 rounded-xl text-white shadow-lg shadow-primary-500/30">
-              <FileText size={24} strokeWidth={2.5} />
-            </div>
+            <img src="/favicon.svg" alt="InvoiceGen Logo" className="w-10 h-10 hover:scale-105 transition-transform" />
             <span className="font-bold text-2xl tracking-tight text-slate-900 dark:text-white">
               Invoice<span className="text-primary-500">Gen</span>
             </span>

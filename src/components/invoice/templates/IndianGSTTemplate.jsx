@@ -3,7 +3,7 @@ import { formatCurrency } from "../../../utils/calculations";
 const IndianGSTTemplate = ({ data }) => {
   return (
     <div
-      className="bg-white p-8 sm:p-12 min-h-[1122px] w-full max-w-[794px] mx-auto text-slate-900 shadow-sm font-sans border-t-8 border-indigo-700"
+      className="bg-white p-8 sm:p-12 min-h-[1122px] w-[794px] mx-auto text-slate-900 shadow-sm font-sans border-t-8 border-indigo-700"
       id="invoice-preview"
     >
       {/* Header */}

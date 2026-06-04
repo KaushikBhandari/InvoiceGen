@@ -92,9 +92,7 @@ const DashboardLayout = () => {
     <div className="flex flex-col h-full bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl border-r border-slate-200/50 dark:border-slate-800/50 w-64 shadow-xl z-20">
       <div className="h-16 flex items-center px-6 border-b border-slate-200/50 dark:border-slate-800/50">
         <NavLink to="/" className="flex items-center gap-2">
-          <div className="bg-primary-500 p-1.5 rounded-lg text-white">
-            <FileText size={20} strokeWidth={2.5} />
-          </div>
+          <img src="/favicon.svg" alt="InvoiceGen Logo" className="w-8 h-8 hover:scale-105 transition-transform" />
           <span className="font-bold text-xl tracking-tight">
             Invoice<span className="text-primary-500">Gen</span>
           </span>

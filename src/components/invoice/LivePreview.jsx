@@ -3,18 +3,45 @@ import IndianGSTTemplate from "./templates/IndianGSTTemplate";
 import ModernSaaSTemplate from "./templates/ModernSaaSTemplate";
 import CorporateTemplate from "./templates/CorporateTemplate";
 import CreativeAgencyTemplate from "./templates/CreativeAgencyTemplate";
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import { Download, Printer } from "lucide-react";
 import { useReactToPrint } from "react-to-print";
 import toast from "react-hot-toast";
 
 const LivePreview = ({ invoice }) => {
-  const previewRef = useRef(null);
+  const containerRef = useRef(null);
+  const contentRef = useRef(null);
+  const [scale, setScale] = useState(1);
+  const [contentHeight, setContentHeight] = useState(1122);
 
   const handlePrint = useReactToPrint({
-    contentRef: previewRef,
+    contentRef: contentRef,
     documentTitle: `Invoice_${invoice.invoiceNumber}`,
   });
+
+  useEffect(() => {
+    if (!containerRef.current) return;
+    
+    const observer = new ResizeObserver((entries) => {
+      for (let entry of entries) {
+        if (entry.target === containerRef.current) {
+          const { width } = entry.contentRect;
+          const newScale = Math.min(1, width / 794);
+          setScale(newScale);
+        } else if (entry.target === contentRef.current) {
+          setContentHeight(entry.contentRect.height);
+        }
+      }
+    });
+
+    observer.observe(containerRef.current);
+    
+    if (contentRef.current) {
+      observer.observe(contentRef.current);
+    }
+    
+    return () => observer.disconnect();
+  }, [invoice.templateId]); // Re-observe if template changes might affect ref mounting though not strictly necessary since ref persists
 
   return (
     <div className="flex flex-col h-full bg-slate-100/50 dark:bg-slate-900/30 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
@@ -39,29 +66,32 @@ const LivePreview = ({ invoice }) => {
         </div>
       </div>
 
-      <div className="flex-1 overflow-auto p-4 sm:p-8 bg-slate-200/50 dark:bg-slate-950/50 flex justify-center preview-container">
-        {/* A scaling container to make it fit well on smaller screens but maintain A4 aspect ratio conceptually */}
-        <div
-          ref={previewRef}
-          className="origin-top"
-          style={{
-            transform: "scale(1)",
-            transformOrigin: "top center",
-            width: "100%",
-            maxWidth: "794px",
-          }}
-        >
-          {invoice.templateId === "indian-gst" ? (
-            <IndianGSTTemplate data={invoice} />
-          ) : invoice.templateId === "modern-saas" ? (
-            <ModernSaaSTemplate data={invoice} />
-          ) : invoice.templateId === "corporate" ? (
-            <CorporateTemplate data={invoice} />
-          ) : invoice.templateId === "creative-agency" ? (
-            <CreativeAgencyTemplate data={invoice} />
-          ) : (
-            <MinimalTemplate data={invoice} />
-          )}
+      <div 
+        ref={containerRef}
+        className="flex-1 overflow-auto p-4 sm:p-8 bg-slate-200/50 dark:bg-slate-950/50 flex justify-center"
+      >
+        <div style={{ width: 794 * scale, height: contentHeight * scale }}>
+          <div
+            ref={contentRef}
+            id="print-wrapper"
+            className="origin-top-left"
+            style={{
+              width: "794px",
+              transform: `scale(${scale})`,
+            }}
+          >
+            {invoice.templateId === "indian-gst" ? (
+              <IndianGSTTemplate data={invoice} />
+            ) : invoice.templateId === "modern-saas" ? (
+              <ModernSaaSTemplate data={invoice} />
+            ) : invoice.templateId === "corporate" ? (
+              <CorporateTemplate data={invoice} />
+            ) : invoice.templateId === "creative-agency" ? (
+              <CreativeAgencyTemplate data={invoice} />
+            ) : (
+              <MinimalTemplate data={invoice} />
+            )}
+          </div>
         </div>
       </div>
 
@@ -76,11 +106,10 @@ const LivePreview = ({ invoice }) => {
             print-color-adjust: exact !important;
             background: white !important;
           }
-          /* 
-            Since react-to-print isolates the component into an iframe, 
-            we no longer need to hide the rest of the body! 
-            The iframe ONLY contains the invoice-preview.
-          */
+          #print-wrapper {
+            transform: none !important;
+            width: 210mm !important;
+          }
           #invoice-preview {
             width: 210mm !important;
             min-height: 297mm !important;

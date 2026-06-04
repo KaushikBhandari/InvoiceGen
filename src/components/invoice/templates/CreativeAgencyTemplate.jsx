@@ -3,7 +3,7 @@ import { formatCurrency } from "../../../utils/calculations";
 const CreativeAgencyTemplate = ({ data }) => {
   return (
     <div
-      className="bg-[#121212] p-0 min-h-[1122px] w-full max-w-[794px] mx-auto text-slate-300 font-sans shadow-lg relative overflow-hidden"
+      className="bg-[#121212] p-0 min-h-[1122px] w-[794px] mx-auto text-slate-300 font-sans shadow-lg relative overflow-hidden"
       id="invoice-preview"
     >
       {/* Abstract Design Elements */}

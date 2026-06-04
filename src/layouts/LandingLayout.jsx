@@ -25,9 +25,7 @@ const LandingLayout = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <Link to="/" className="flex items-center gap-2">
-              <div className="bg-primary-500 p-1.5 rounded-lg text-white">
-                <FileText size={20} strokeWidth={2.5} />
-              </div>
+              <img src="/favicon.svg" alt="InvoiceGen Logo" className="w-8 h-8 hover:scale-105 transition-transform" />
               <span className="font-bold text-xl tracking-tight">
                 Invoice<span className="text-primary-500">Gen</span>
               </span>
@@ -82,15 +80,13 @@ const LandingLayout = () => {
         <Outlet />
       </main>
 
-      <footer className="border-t border-slate-200 dark:border-slate-800 py-12 mt-auto bg-slate-50/50 dark:bg-[#09090b]/50">
+      <footer className="border-t border-slate-200 dark:border-slate-800 pt-12 pb-20 md:pb-12 mt-auto bg-slate-50/50 dark:bg-[#09090b]/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8 items-start text-center md:text-left">
           
           {/* Left Column: Brand & Copyright */}
           <div className="flex flex-col items-center md:items-start gap-3">
             <div className="flex items-center gap-2">
-              <div className="bg-primary-500 p-1.5 rounded-lg text-white shadow-md shadow-primary-500/20">
-                <FileText size={20} />
-              </div>
+              <img src="/favicon.svg" alt="InvoiceGen Logo" className="w-8 h-8" />
               <span className="font-bold text-xl tracking-tight text-slate-900 dark:text-white">
                 Invoice<span className="text-primary-500">Gen</span>
               </span>

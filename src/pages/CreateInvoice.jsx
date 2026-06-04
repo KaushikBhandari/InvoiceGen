@@ -108,9 +108,9 @@ const CreateInvoice = () => {
   };
 
   return (
-    <div className="h-[calc(100vh-8rem)] flex flex-col md:flex-row gap-6">
+    <div className="flex flex-col md:flex-row gap-6 h-auto md:h-[calc(100vh-8rem)]">
       {/* Form Section */}
-      <div className="w-full md:w-1/2 lg:w-5/12 xl:w-[40%] flex flex-col h-full bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+      <div className="w-full md:w-1/2 lg:w-5/12 xl:w-[40%] flex flex-col h-[70vh] md:h-full bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden mb-6 md:mb-0">
         <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center bg-slate-50/50 dark:bg-slate-800/20">
           <div className="flex items-center gap-3">
             <button
@@ -364,7 +364,7 @@ const CreateInvoice = () => {
       </div>
 
       {/* Live Preview Section */}
-      <div className="w-full md:w-1/2 lg:w-7/12 xl:w-[60%] h-full hidden sm:block">
+      <div className="w-full md:w-1/2 lg:w-7/12 xl:w-[60%] h-[70vh] md:h-full block">
         <LivePreview invoice={invoiceData} />
       </div>
     </div>
